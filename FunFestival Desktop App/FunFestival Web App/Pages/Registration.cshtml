@@ -1,0 +1,90 @@
+﻿@page
+@model FunFestival_Web_App.Pages.RegistrationModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Registration";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="/css/registration.css">
+}
+
+@if (ViewData["Success"] != null)
+{
+    <div class="alert alert-success" role="alert">
+        @ViewData["Success"]
+    </div>
+}
+
+@if (ViewData["Error"] != null)
+{
+    <div class="alert alert-error" role="alert">
+        @ViewData["Error"]
+    </div>
+}
+
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="~/js/authorization.js"></script>
+
+<div class="register-container">
+    <h1>Registration</h1>
+    <form asp-action="post">
+        <div>
+            <label asp-for="regDTO.Email" required>Email:</label>
+            <input asp-for="regDTO.Email" class="form-control" />
+            <span asp-validation-for="regDTO.Email" class="text-danger"></span>
+        </div>
+        <div>
+            <label asp-for="regDTO.Password" required>Password:</label>
+            <input asp-for="regDTO.Password" type="password" class="form-control" required />
+            <span asp-validation-for="regDTO.Password" class="text-danger"></span>
+        </div>
+        <div>
+            <label asp-for="regDTO.DateOfBirth">Date of Birth:</label>
+            <input asp-for="regDTO.DateOfBirth" type="date" class="form-control" />
+            <span asp-validation-for="regDTO.DateOfBirth" class="text-danger"></span>
+        </div>
+        <div>
+            <label asp-for="regDTO.Gender" required>Gender:</label>
+            <input asp-for="regDTO.Gender" class="form-control" required />
+            <span asp-validation-for="regDTO.Gender" class="text-danger"></span>
+        </div>
+        <div>
+            <label asp-for="regDTO.StreetName" required>Street Name:</label>
+            <input asp-for="regDTO.StreetName" class="form-control" required />
+            <span asp-validation-for="regDTO.StreetName" class="text-danger"></span>
+        </div>
+        <div>
+            <label asp-for="regDTO.StreetNumber" required>Street Number:</label>
+            <input asp-for="regDTO.StreetNumber" class="form-control" required />
+            <span asp-validation-for="regDTO.StreetNumber" class="text-danger"></span>
+        </div>
+        <div>
+            <label asp-for="regDTO.PostCode" required>Post Code:</label>
+            <input asp-for="regDTO.PostCode" class="form-control" required />
+            <span asp-validation-for="regDTO.PostCode" class="text-danger"></span>
+        </div>
+        <div>
+            <label asp-for="regDTO.City" required>City:</label>
+            <input asp-for="regDTO.City" class="form-control" required />
+            <span asp-validation-for="regDTO.City" class="text-danger"></span>
+        </div>
+        <div>
+            <label asp-for="regDTO.Country" required>Country:</label>
+            <input asp-for="regDTO.Country" class="form-control" required />
+            <span asp-validation-for="regDTO.Country" class="text-danger"></span>
+        </div>
+        <div>
+            <label asp-for="regDTO.FirstName" required>First Name:</label>
+            <input asp-for="regDTO.FirstName" class="form-control" required />
+            <span asp-validation-for="regDTO.Country" class="text-danger"></span>
+        </div>
+        <div>
+            <label asp-for="regDTO.LastName" required>Last Name:</label>
+            <input asp-for="regDTO.LastName" class="form-control" required />
+            <span asp-validation-for="regDTO.LastName" class="text-danger"></span>
+        </div>
+        <button id="login-button" type="submit" class="btn btn-primary">Register</button>
+    </form>
+</div>

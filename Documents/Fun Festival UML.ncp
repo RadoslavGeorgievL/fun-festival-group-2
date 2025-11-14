@@ -1,0 +1,549 @@
+<Project>
+  <Name>Fun Festival UML</Name>
+  <ProjectItem type="NClass.DiagramEditor.ClassDiagram.Diagram" assembly="NClass.DiagramEditor, Version=2.4.1823.0, Culture=neutral, PublicKeyToken=null">
+    <Name>UML Diagram</Name>
+    <Language>CSharp</Language>
+    <Entities>
+      <Entity type="Class">
+        <Name>User</Name>
+        <Access>Public</Access>
+        <Location left="1905" top="385" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Field">string FirstName</Member>
+        <Member type="Field">string LastName</Member>
+        <Member type="Field">string Email</Member>
+        <Member type="Field">int PhoneNumber</Member>
+        <Member type="Field">Address Address</Member>
+        <Member type="Field">date dateOfBirth</Member>
+        <Member type="Field">string Gender</Member>
+        <Member type="Field">string role</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>Address</Name>
+        <Access>Public</Access>
+        <Location left="2137" top="385" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Field">guid addressID</Member>
+        <Member type="Field">string streetName</Member>
+        <Member type="Field">int streetNumber</Member>
+        <Member type="Field">string postalCode</Member>
+        <Member type="Field">string city</Member>
+        <Member type="Field">string country</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>Ticket</Name>
+        <Access>Public</Access>
+        <Location left="1471" top="385" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Field">guid ticketID</Member>
+        <Member type="Field">double Price</Member>
+        <Member type="Method">public virtual double CalculatePrice()</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>GroupTicket</Name>
+        <Access>Public</Access>
+        <Location left="1266" top="668" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Method">public override double CalculatePrice()</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>SingleTicket</Name>
+        <Access>Public</Access>
+        <Location left="1675" top="668" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Method">public override double CalculatePrice()</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>CampingSpot</Name>
+        <Access>Public</Access>
+        <Location left="2346" top="682" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Field">double size</Member>
+        <Member type="Field">bool hasElectricity</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>Stand</Name>
+        <Access>Public</Access>
+        <Location left="2588" top="682" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Field">string standCategory</Member>
+        <Member type="Field">double deposit</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>Transaction</Name>
+        <Access>Public</Access>
+        <Location left="1580" top="1013" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Field">guid transactionID</Member>
+        <Member type="Field">double VAT</Member>
+        <Member type="Field">bool includedVAT</Member>
+        <Member type="Field">string name</Member>
+        <Member type="Field">Status status</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>Product</Name>
+        <Access>Public</Access>
+        <Location left="2870" top="682" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Field">guid productID</Member>
+        <Member type="Field">string productName</Member>
+        <Member type="Field">double price</Member>
+        <Member type="Field">int quantity</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>LocationSpace</Name>
+        <Access>Public</Access>
+        <Location left="2468" top="385" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Field">guid locID</Member>
+        <Member type="Field">double rent</Member>
+        <Modifier>Abstract</Modifier>
+      </Entity>
+      <Entity type="Interface">
+        <Name>IDBTransaction</Name>
+        <Access>Public</Access>
+        <Location left="1298" top="1013" />
+        <Size width="199" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Method">void GetTransactionByID()</Member>
+        <Member type="Method">Transaction CreateTransaction()</Member>
+        <Member type="Method">void UpdateTransaction()</Member>
+      </Entity>
+      <Entity type="Class">
+        <Name>TransactionManager</Name>
+        <Access>Public</Access>
+        <Location left="1580" top="1300" />
+        <Size width="187" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Method">public bool CreateTransaction()</Member>
+        <Member type="Method">public bool TerminateTransaction()</Member>
+        <Member type="Method">public bool CompleteTransaction()</Member>
+        <Member type="Method">public bool RejectTransaction()</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Enum">
+        <Name>Status</Name>
+        <Access>Public</Access>
+        <Location left="1891" top="1013" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Value>TERMINATED</Value>
+        <Value>COMPLETED</Value>
+        <Value>REJECTED</Value>
+        <Value>PENDING</Value>
+      </Entity>
+      <Entity type="Class">
+        <Name>DBTransaction</Name>
+        <Access>Public</Access>
+        <Location left="1298" top="1300" />
+        <Size width="198" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Method">void GetTransactionByID()</Member>
+        <Member type="Method">Transaction CreateTransaction()</Member>
+        <Member type="Method">void UpdateTransaction()</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>TicketManager</Name>
+        <Access>Public</Access>
+        <Location left="1449" top="103" />
+        <Size width="184" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Method">public Bool SuspendTicket()</Member>
+        <Member type="Method">public bool CreateTicket()</Member>
+        <Member type="Method">public Ticket FindTicketByUserID()</Member>
+        <Member type="Method">public Ticket FindTicketByID()</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Interface">
+        <Name>IDBTicket</Name>
+        <Access>Public</Access>
+        <Location left="1222" top="385" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Method">Ticket CreateTicket()</Member>
+        <Member type="Method">Ticket UpdateTicket()</Member>
+        <Member type="Method">void GetTicketByID()</Member>
+        <Member type="Method">void GetTicketByUserID()</Member>
+      </Entity>
+      <Entity type="Class">
+        <Name>DBTicket</Name>
+        <Access>Public</Access>
+        <Location left="1222" top="103" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Method">public Ticket CreateTicket()</Member>
+        <Member type="Method">public Ticket UpdateTicket()</Member>
+        <Member type="Method">public void GetTicketByID()</Member>
+        <Member type="Method">public void GetTicketByUserID()</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>UserManager</Name>
+        <Access>Public</Access>
+        <Location left="1905" top="62" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Method">public bool CreateUser()</Member>
+        <Member type="Method">public bool UpdateUser()</Member>
+        <Member type="Method">public bool DeleteUser()</Member>
+        <Member type="Method">public User GetUserByID()</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>DBUser</Name>
+        <Access>Public</Access>
+        <Location left="1675" top="62" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Method">public bool CreateUser()</Member>
+        <Member type="Method">public bool UpdateUser()</Member>
+        <Member type="Method">public bool DeleteUser()</Member>
+        <Member type="Method">public User GetUserByID()</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Interface">
+        <Name>IDBUser</Name>
+        <Access>Public</Access>
+        <Location left="1675" top="385" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Method">User CreateUser()</Member>
+        <Member type="Method">User UpdateUser()</Member>
+        <Member type="Method">void DeleteUser()</Member>
+        <Member type="Method">void GetUserByID()</Member>
+      </Entity>
+      <Entity type="Class">
+        <Name>LocationSpaceManager</Name>
+        <Access>Public</Access>
+        <Location left="2468" top="62" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Method">public bool CreateLocation()</Member>
+        <Member type="Method">public bool UpdateLocation()</Member>
+        <Member type="Method">public bool DeleteLocation()</Member>
+        <Member type="Method">public bool GetLocation()</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>DBLocationSpace</Name>
+        <Access>Public</Access>
+        <Location left="2732" top="62" />
+        <Size width="182" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Method">public void CreateLocationSpace()</Member>
+        <Member type="Method">public void UpdateLocationSpace()</Member>
+        <Member type="Method">public void DeleteLocationSpace()</Member>
+        <Member type="Method">public void GetLocationSpace()</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Interface">
+        <Name>IDBLocationSpace</Name>
+        <Access>Public</Access>
+        <Location left="2732" top="385" />
+        <Size width="182" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Method">void CreateLocationSpace()</Member>
+        <Member type="Method">void UpdateLocationSpace()</Member>
+        <Member type="Method">void DeleteLocationSpace()</Member>
+        <Member type="Method">void GetLocationSpace()</Member>
+      </Entity>
+      <Entity type="Class">
+        <Name>ProductManager</Name>
+        <Access>Public</Access>
+        <Location left="3113" top="682" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Method">public bool CreateProduct()</Member>
+        <Member type="Method">public bool UpdateProduct()</Member>
+        <Member type="Method">public bool DeleteProduct()</Member>
+        <Member type="Method">public bool GetProduct()</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>DBProduct</Name>
+        <Access>Public</Access>
+        <Location left="3113" top="976" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Method">public Product CreateProduct()</Member>
+        <Member type="Method">public void UpdateProduct()</Member>
+        <Member type="Method">public void DeleteProduct()</Member>
+        <Member type="Method">public void GetProduct()</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Interface">
+        <Name>IDBProduct</Name>
+        <Access>Public</Access>
+        <Location left="2870" top="976" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Method">Product CreateProduct()</Member>
+        <Member type="Method">void UpdateProduct()</Member>
+        <Member type="Method">void DeleteProduct()</Member>
+        <Member type="Method">void GetProduct()</Member>
+      </Entity>
+    </Entities>
+    <Relationships>
+      <Relationship type="Association" first="0" second="1">
+        <Label>
+        </Label>
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+        <EndMultiplicity>1</EndMultiplicity>
+      </Relationship>
+      <Relationship type="Generalization" first="3" second="2">
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+      </Relationship>
+      <Relationship type="Generalization" first="4" second="2">
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+      </Relationship>
+      <Relationship type="Association" first="3" second="0">
+        <Label>
+        </Label>
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+        <BendPoint relativeToStartShape="True">
+          <X>1367</X>
+          <Y>931</Y>
+        </BendPoint>
+        <BendPoint relativeToStartShape="False">
+          <X>1872</X>
+          <Y>491</Y>
+        </BendPoint>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+        <EndMultiplicity>1..6</EndMultiplicity>
+      </Relationship>
+      <Relationship type="Association" first="6" second="0">
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+        <BendPoint relativeToStartShape="True">
+          <X>2555</X>
+          <Y>921</Y>
+        </BendPoint>
+        <BendPoint relativeToStartShape="False">
+          <X>1967</X>
+          <Y>626</Y>
+        </BendPoint>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+        <EndMultiplicity>1</EndMultiplicity>
+      </Relationship>
+      <Relationship type="Association" first="6" second="8">
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+        <EndMultiplicity>0..*</EndMultiplicity>
+      </Relationship>
+      <Relationship type="Association" first="0" second="7">
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+        <BendPoint relativeToStartShape="True">
+          <X>1928</X>
+          <Y>626</Y>
+        </BendPoint>
+        <BendPoint relativeToStartShape="False">
+          <X>1756</X>
+          <Y>988</Y>
+        </BendPoint>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+        <EndMultiplicity>0..*</EndMultiplicity>
+      </Relationship>
+      <Relationship type="Generalization" first="6" second="9">
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+        <BendPoint relativeToStartShape="True">
+          <X>2700</X>
+          <Y>657</Y>
+        </BendPoint>
+      </Relationship>
+      <Relationship type="Generalization" first="5" second="9">
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+      </Relationship>
+      <Relationship type="Association" first="5" second="0">
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+        <BendPoint relativeToStartShape="True">
+          <X>2290</X>
+          <Y>808</Y>
+        </BendPoint>
+        <BendPoint relativeToStartShape="False">
+          <X>2025</X>
+          <Y>626</Y>
+        </BendPoint>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+        <EndMultiplicity>1..6</EndMultiplicity>
+      </Relationship>
+      <Relationship type="Dependency" first="7" second="12">
+        <Label>
+        </Label>
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+      </Relationship>
+      <Relationship type="Dependency" first="13" second="10">
+        <Label>
+        </Label>
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+        <BendPoint relativeToStartShape="True">
+          <X>1397</X>
+          <Y>1275</Y>
+        </BendPoint>
+        <BendPoint relativeToStartShape="False">
+          <X>1397</X>
+          <Y>1254</Y>
+        </BendPoint>
+      </Relationship>
+      <Relationship type="Association" first="13" second="11">
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+        <Direction>Bidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+        <EndMultiplicity>1</EndMultiplicity>
+      </Relationship>
+      <Relationship type="Dependency" first="16" second="15">
+        <Label>
+        </Label>
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+      </Relationship>
+      <Relationship type="Association" first="16" second="14">
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+        <Direction>Bidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+        <EndMultiplicity>1</EndMultiplicity>
+      </Relationship>
+      <Relationship type="Association" first="18" second="17">
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+        <Direction>Bidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+        <EndMultiplicity>1</EndMultiplicity>
+      </Relationship>
+      <Relationship type="Dependency" first="18" second="19">
+        <Label>
+        </Label>
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+        <BendPoint relativeToStartShape="True">
+          <X>1756</X>
+          <Y>312</Y>
+        </BendPoint>
+        <BendPoint relativeToStartShape="False">
+          <X>1756</X>
+          <Y>357</Y>
+        </BendPoint>
+      </Relationship>
+      <Relationship type="Association" first="24" second="25">
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+        <Direction>Bidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+        <EndMultiplicity>1</EndMultiplicity>
+      </Relationship>
+      <Relationship type="Dependency" first="24" second="23">
+        <Label>
+        </Label>
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+        <BendPoint relativeToStartShape="True">
+          <X>3193</X>
+          <Y>943</Y>
+        </BendPoint>
+        <BendPoint relativeToStartShape="False">
+          <X>3193</X>
+          <Y>923</Y>
+        </BendPoint>
+      </Relationship>
+      <Relationship type="Association" first="20" second="21">
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+        <BendPoint relativeToStartShape="True">
+          <X>2655</X>
+          <Y>176</Y>
+        </BendPoint>
+        <Direction>Bidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+        <StartMultiplicity>1</StartMultiplicity>
+      </Relationship>
+      <Relationship type="Dependency" first="21" second="22">
+        <Label>
+        </Label>
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+        <BendPoint relativeToStartShape="True">
+          <X>2818</X>
+          <Y>310</Y>
+        </BendPoint>
+        <BendPoint relativeToStartShape="False">
+          <X>2818</X>
+          <Y>353</Y>
+        </BendPoint>
+      </Relationship>
+      <Relationship type="Association" first="11" second="7">
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+        <EndMultiplicity>*</EndMultiplicity>
+      </Relationship>
+      <Relationship type="Association" first="14" second="2">
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+        <EndMultiplicity>*</EndMultiplicity>
+      </Relationship>
+      <Relationship type="Association" first="17" second="0">
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+        <EndMultiplicity>*</EndMultiplicity>
+      </Relationship>
+      <Relationship type="Association" first="20" second="9">
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+        <EndMultiplicity>*</EndMultiplicity>
+      </Relationship>
+      <Relationship type="Association" first="23" second="8">
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+        <EndMultiplicity>*</EndMultiplicity>
+      </Relationship>
+    </Relationships>
+  </ProjectItem>
+</Project>

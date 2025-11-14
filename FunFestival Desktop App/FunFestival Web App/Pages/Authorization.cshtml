@@ -1,0 +1,48 @@
+﻿@page
+@model FunFestival_Web_App.Pages.AuthorizationModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Authentication";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="/css/authorization.css">
+}
+
+@if (ViewData["Success"] != null)
+{
+    <div class="alert alert-success" role="alert">
+        @ViewData["Success"]
+    </div>
+}
+
+@if (ViewData["Error"] != null)
+{
+    <div class="alert alert-error" role="alert">
+        @ViewData["Error"]
+    </div>
+}
+
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="~/js/authorization.js"></script>
+
+<div class="login-container">
+    <h1>Login</h1>
+    <form asp-action="post">
+        <div>
+            <label asp-for="authDTO.Email" required>Email:</label>
+            <input asp-for="authDTO.Email" class="form-control" />
+            <span asp-validation-for="authDTO.Email" class="text-danger"></span>
+        </div>
+        <div>
+            <label asp-for="authDTO.Password" required>Password:</label>
+            <input asp-for="authDTO.Password" type="password" class="form-control" required />
+            <span asp-validation-for="authDTO.Password" class="text-danger"></span>
+        </div>
+        <button id="login-button" type="submit" class="btn btn-primary">Login</button>
+    </form>
+    <div class="button-container">
+        <a id="register-button" class="btn btn-secondary" asp-page="/Registration">Register</a>
+    </div>
+</div>

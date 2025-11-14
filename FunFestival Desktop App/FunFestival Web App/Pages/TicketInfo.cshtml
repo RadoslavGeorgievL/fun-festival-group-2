@@ -1,0 +1,150 @@
+﻿@page
+@model FunFestival_Web_App.Pages.TicketInfoModel
+@{
+    ViewData["Title"] = "Checkout";
+}
+<h1>@ViewData["Title"]</h1>
+<link rel="stylesheet" href="/css/TicketInfo.css">
+
+<div class="purchase-page">
+    <div class="left-section">
+        <section class="festival-info">
+            <h2>@Model.ticketDTO.festival.Name</h2>
+            <p>Start Date: @Model.ticketDTO.festival.StartDate.ToString("yyyy-MM-dd")</p>
+            <p>End Date: @Model.ticketDTO.festival.EndDate.ToString("yyyy-MM-dd")</p>
+            <p>Single Price: €@Model.ticketDTO.festival.price</p>
+            <p>Group Price (for more than 5 people): €@Model.ticketDTO.festival.groupPrice</p>
+        </section>
+
+        <section class="user-info">
+            <h3>Your Information</h3>
+            <p>First Name: @(Model.ticketDTO.FirstName ?? "N/A")</p>
+            <p>Last Name: @(Model.ticketDTO.LastName ?? "N/A")</p>
+            <p>Email: @(Model.ticketDTO.Email ?? "N/A")</p>
+            <p>Phone Number: @(Model.ticketDTO.PhoneNumber ?? "N/A")</p>
+        </section>
+
+        <div class="row">
+            <!-- Display Camping Spots -->
+            @if (Model.CampingSpots != null && Model.CampingSpots.Any())
+            {
+                @foreach (var campingSpot in Model.CampingSpots)
+                {
+                    <div class="col-md-6">
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <h5 class="card-title">@campingSpot.CampingSpotName</h5>
+                                <p><strong>Size:</strong> @campingSpot.Size sq. ft.</p>
+                                <p><strong>Rent:</strong> €@campingSpot.Rent</p>
+                                <p><strong>Has Electricity:</strong> @(campingSpot.hasElectricity ? "Yes" : "No")</p>
+                                @if (!campingSpot.Available)
+                                {
+                                    <p><strong>Status:</strong> <span style="color: red;">Rented</span></p>
+                                    @if (campingSpot.UserID.ToString() == User.FindFirst("guid")?.Value)
+                                    {
+                                        <form method="post" asp-page-handler="CancelRentSpot">
+                                            <input type="hidden" name="campingSpotId" value="@campingSpot.CampingSpotID" />
+                                            <input type="hidden" name="FestivalID" value="@Model.ticketDTO.festival.FestivalID" />
+                                            <button type="submit" class="btn btn-danger">Cancel Rent</button>
+                                        </form>
+                                    }
+                                }
+                                else
+                                {
+                                    <p><strong>Status:</strong> <span style="color: green;">Available</span></p>
+                                    <form method="post" asp-page-handler="RentSpot">
+                                        <input type="hidden" name="campingSpotId" value="@campingSpot.CampingSpotID" />
+                                        <input type="hidden" name="FestivalID" value="@Model.ticketDTO.festival.FestivalID" />
+                                        <button type="submit" class="btn btn-primary">Rent This Spot</button>
+                                    </form>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <p>No camping spots available.</p>
+            }
+        </div>
+
+        <div id="groupMembers">
+            <h3>Invite Members</h3>
+            <form method="post" asp-page-handler="ConfirmUser">
+                <input type="text" id="searchInput" placeholder="Search users..." oninput="filterUsers()" />
+                <input type="hidden" name="FestivalID" value="@Model.ticketDTO.festival.FestivalID" />
+                <select id="userDropdown" asp-for="UserID" size="5">
+                    @foreach (var user in Model.Users)
+                    {
+                        <option value="@user.Userid">@user.FirstName @user.LastName (@user.Email)</option>
+                    }
+                </select>
+                <button type="submit">Confirm</button>
+            </form>
+        </div>
+        <div id="confirmedUsers">
+            @foreach (var user in Model.UserGroup)
+            {
+                <div class="user-card" id="@user.Userid">
+                    <span>@user.FirstName @user.LastName (@user.Email)</span>
+                    <form method="post" asp-page-handler="RemoveUser">
+                        <input type="hidden" name="UserID" value="@user.Userid" />
+                        <input type="hidden" name="FestivalID" value="@Model.ticketDTO.festival.FestivalID" />
+                        <button type="submit" class="remove-btn">X</button>
+                    </form>
+                </div>
+            }
+        </div>
+        
+
+        <script>
+            function filterUsers() {
+                const input = document.getElementById("searchInput").value.toLowerCase();
+                const dropdown = document.getElementById("userDropdown");
+                const options = dropdown.getElementsByTagName("option");
+
+                for (let i = 0; i < options.length; i++) {
+                    const optionText = options[i].textContent.toLowerCase();
+                    options[i].style.display = optionText.includes(input) ? "block" : "none";
+                }
+            }
+        </script>
+    </div>
+
+    <div class="right-section">
+        <form method="POST" asp-page-handler="CheckOut">
+            <input type="hidden" name="FestivalID" value="@Model.ticketDTO.festival.FestivalID" />
+            <section class="ticket-summary">
+                <h3>Ticket Summary</h3>
+                <p>Price: €@Model.ticketDTO.totalPrice</p>
+
+                <label for="balanceSelect">Select Payment Method:</label>
+                <select id="balanceSelect" asp-for="SelectedBalanceId" required>
+                    <option value="" disabled selected>Select a balance</option>
+                    @foreach (var balance in Model.UserBalances)
+                    {
+                        <option value="@balance.BalanceId">
+                            @balance.Name - €@balance.Amount.ToString("F2")
+                        </option>
+                    }
+                </select>
+
+                <button id="checkout-button" type="submit">Check Out</button>
+            </section>
+        </form>
+    </div>
+</div>
+
+<script>
+    function filterUsers() {
+        const input = document.getElementById("searchInput").value.toLowerCase();
+        const dropdown = document.getElementById("userDropdown");
+        const options = dropdown.getElementsByTagName("option");
+
+        for (let i = 0; i < options.length; i++) {
+            const optionText = options[i].textContent.toLowerCase();
+            options[i].style.display = optionText.includes(input) ? "block" : "none";
+        }
+    }
+</script>

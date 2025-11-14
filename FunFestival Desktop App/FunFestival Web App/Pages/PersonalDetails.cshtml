@@ -1,0 +1,230 @@
+﻿        @page
+        @model FunFestival_Web_App.Pages.PersonalDetailsModel
+        @{
+            ViewData["Title"] = "Your Profile";
+            var user = Model.CurrentUser;
+            var balances = Model.UserBalances;
+            var tikets = Model.Tickets;
+        }
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+
+        <div class="profile-container">
+            <h1>@user.FirstName @user.LastName</h1>
+            <div class="profile-card">
+                <div class="profile-header">
+                    <p>@user.Role</p>
+                </div>
+
+                <div class="profile-details">
+                    <p><strong>Email:</strong> @user.Email</p>
+                    <p><strong>Phone:</strong> @user.PhoneNumber</p>
+                    <p><strong>Address:</strong> @user.Address?.StreetName, @user.Address?.City, @user.Address?.Country</p>
+                    <p><strong>Gender:</strong> @user.Gender</p>
+                    <p><strong>Date of Birth:</strong> @user.DateOfBirth.ToShortDateString()</p>
+                </div>
+            </div>
+
+            <div class="balances-section">
+                <h2>Your Cards</h2>
+
+                <div class="balances-list">
+                    @if (balances != null && balances.Any())
+                    {
+                        foreach (var balance in balances)
+                        {
+                            <a asp-page="/Balances" asp-route-id="@balance.BalanceId" class="balance-card">
+                                <div class="balance-item">
+                                    <p><strong>Card ID:</strong> @balance.BalanceId</p>
+                                    <p><strong>Amount:</strong> @balance.Amount.ToString("C")</p>
+                                    <p><strong>Last Updated:</strong> @balance.LastUpdated.ToShortDateString()</p>
+                                </div>
+                            </a>
+                        }
+                    }
+                    else
+                    {
+                        <p>No cards available. Create one below!</p>
+                    }
+                </div>
+
+                <form method="post" asp-page-handler="Add">
+                    <button type="submit" class="btn btn-success">Create New Card</button>
+                </form>
+            </div>
+        <div id="qrModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal()">&times;</span>
+                <h2>QR Code</h2>
+                <canvas id="qrCodeImage"></canvas>
+            </div>
+        </div>
+
+
+
+        <div class="tiket-section">
+            <h2>Your Tikets</h2>
+
+            <div class="tiket-list">
+                @if (tikets != null && tikets.Any())
+                {
+                    foreach (var tiket in tikets)
+                    {
+                        <div class="tiket-card" onclick="showQRCode('@tiket.GetId()')">
+                            <div class="tiket-item">
+                            <p><strong>Ticket ID:</strong> @tiket.GetId()</p>
+                                <p><strong>Number of People:</strong> @tiket.numberOfPeople</p>
+                                <p><strong>Price:</strong> @tiket.CalculatePrice()</p>
+                                <p><strong>Available:</strong> @tiket.ticketSuspended</p>
+                            </div>
+                        </div>
+
+                    }
+                }
+                else
+                {
+                    <p>No tickets available.</p>
+                }
+            </div>
+        </div>
+        </div>
+
+        <style>
+
+            .profile-container {
+                margin: 20px auto;
+                max-width: 600px;
+                font-family: Arial, sans-serif;
+            }
+
+            .profile-card {
+                border: 1px solid #ddd;
+                border-radius: 8px;
+                padding: 20px;
+                background-color: #f9f9f9;
+            }
+
+    
+            .balances-section {
+                margin-top: 20px;
+            }
+
+            .balances-list {
+                margin-top: 10px;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .balance-card {
+                text-decoration: none;
+                color: inherit;
+                flex: 1 1 calc(50% - 10px);
+                max-width: calc(50% - 10px);
+            }
+
+            .balance-item {
+                border: 1px solid #ddd;
+                border-radius: 8px;
+                padding: 15px;
+                background-color: #fff;
+                text-align: center;
+                transition: transform 0.2s, box-shadow 0.2s;
+            }
+
+                .balance-item:hover {
+                    transform: translateY(-5px);
+                    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+                }
+
+            .tiket-section {
+                margin-top: 20px;
+            }
+
+            .tiket-list {
+                margin-top: 10px;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .tiket-card {
+                text-decoration: none;
+                color: inherit;
+                flex: 1 1 calc(50% - 10px);
+                max-width: calc(50% - 10px);
+            }
+
+            .tiket-item {
+                border: 1px solid #ddd;
+                border-radius: 8px;
+                padding: 15px;
+                background-color: #fff;
+                text-align: center;
+                transition: transform 0.2s, box-shadow 0.2s;
+            }
+
+                .tiket-item:hover {
+                    transform: translateY(-5px);
+                    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+                }
+
+            .btn {
+                margin-top: 20px;
+            }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 15% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            text-align: center;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+            .close:hover,
+            .close:focus {
+                color: black;
+                text-decoration: none;
+                cursor: pointer;
+            }
+        </style>
+    <script>
+        function showQRCode(ticketId) {
+            const qrCodeContainer = document.getElementById('qrCodeImage');
+            qrCodeContainer.innerHTML = ''; // Clear any existing QR code
+
+            // Generate the QR code dynamically
+            QRCode.toCanvas(qrCodeContainer, ticketId, function (error) {
+                if (error) {
+                    console.error("Error generating QR code:", error);
+                } else {
+                    document.getElementById('qrModal').style.display = 'block';
+                }
+            });
+        }
+
+        function closeModal() {
+            document.getElementById('qrModal').style.display = 'none';
+        }
+
+
+    </script>

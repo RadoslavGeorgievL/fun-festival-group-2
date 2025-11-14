@@ -1,0 +1,193 @@
+/* Sidebar styles */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: #d0e0f5;
+    padding: 1rem;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    transition: width 0.3s ease; /* Smooth transition when collapsing */
+}
+
+    .sidebar.shrink {
+        width: 80px; /* Reduced width when collapsed */
+    }
+
+    /* Sidebar navigation */
+    .sidebar .navbar-nav {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        list-style-type: none;
+        padding: 0;
+        margin: 0;
+    }
+
+        /* Individual items in the sidebar */
+        .sidebar .navbar-nav li {
+            list-style-type: none; /* Removes default bullet points */
+        }
+
+    /* Sidebar links */
+    .sidebar .nav-link {
+        display: flex;
+        flex-direction: column; /* Stack icon and text vertically */
+        align-items: center;
+        justify-content: center;
+        width: 120px;
+        height: 120px;
+        background-color: #d0e0f5;
+        border-radius: 10px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        text-decoration: none;
+        color: #333; /* Default text color */
+        font-size: 0.9rem; /* Adjust text size */
+        opacity: 1; /* Ensure buttons are visible when expanded */
+    }
+
+    /* Adjust appearance when sidebar is collapsed */
+    .sidebar.shrink .nav-link {
+        width: 80px;
+        height: 80px;
+        opacity: 1; /* Keep buttons visible if desired */
+        flex-direction: column; /* Maintain vertical layout */
+    }
+
+    .sidebar .nav-link:hover {
+        transform: scale(1.1);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+/* Icons in the navigation links */
+.nav-icon {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+    margin-bottom: 8px; /* Adds spacing between icon and text */
+}
+
+/* Text below the icon */
+.nav-text {
+    text-align: center;
+    color: #2c3e50;
+    font-size: 0.8rem;
+    margin-top: 5px;
+}
+
+/* Adjust for collapsed sidebar */
+.sidebar.shrink .nav-text {
+    display: none; /* Hide text when sidebar is collapsed */
+}
+
+.sidebar.shrink .nav-icon {
+    margin-bottom: 0; /* Remove spacing to adjust layout */
+}
+
+
+/* Home button styling */
+.sidebar .nav-item:first-child .nav-link {
+    width: 200px;
+    height: 100px;
+    background-color: #d0e0f5;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .sidebar .nav-item:first-child .nav-link:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    }
+
+.home-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transform: scale(5);
+}
+
+/* Specific icon sizes */
+.home-icon {
+    width: 4096px;
+    height: 1197px;
+}
+
+.login-icon,
+.logout-icon {
+    width: 120px;
+    height: 120px;
+}
+
+.details-icon,
+.gallery-icon,
+.privacy-icon {
+    width: 120px;
+    height: 120px;
+}
+
+/* Toggle button at the bottom */
+.toggle-btn {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #d0e0f5;
+    border: none;
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .toggle-btn:hover {
+        transform: scale(1.2);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+/* Logout button styling */
+.logout-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+/* Content container */
+.content-container {
+    margin-left: 250px; /* Set this to match the sidebar's width */
+    padding: 2rem;
+    transition: margin-left 0.3s ease; /* Smooth transition when sidebar is collapsed */
+}
+
+    .content-container.shrink {
+        margin-left: 80px; /* Matches the collapsed sidebar width */
+    }
+
+/* Main Content Styling */
+main {
+    background-color: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive Behavior */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        box-shadow: none;
+    }
+
+    .content-container {
+        margin-left: 0;
+    }
+}

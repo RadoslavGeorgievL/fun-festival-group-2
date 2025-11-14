@@ -1,0 +1,120 @@
+﻿    @page
+    @model FunFestival_Web_App.Pages.BalancesModel
+    @{
+        ViewData["Title"] = "Card Details";
+        var balance = Model.Balance;
+        var balances = Model.UserBalances;
+    }
+
+    <div class="balance-container">
+        <div class="header-section">
+            <h1>Card Details</h1>
+
+        <div class="balance-switcher">
+            <form method="get">
+                <label for="balanceSelect">Switch Balance:</label>
+                <select id="balanceSelect" name="id">
+                    @foreach (var b in balances)
+                    {
+                        if (b.BalanceId == balance?.BalanceId)
+                        {
+                            <option value="@b.BalanceId" selected>
+                                @b.Name - @b.Amount.ToString("C")
+                            </option>
+                        }
+                        else
+                        {
+                            <option value="@b.BalanceId">
+                                @b.Name - @b.Amount.ToString("C")
+                            </option>
+                        }
+                    }
+                </select>
+                <button type="submit" class="btn btn-primary">Switch</button>
+            </form>
+        </div>
+
+
+        </div>
+
+        @if (balance != null)
+        {
+            <div class="balance-card">
+                <p><strong>Card ID:</strong> @balance.BalanceId</p>
+                <p><strong>Card ID:</strong> @balance.Name</p>
+
+                <p><strong>Amount:</strong> @balance.Amount.ToString("C")</p>
+                <p><strong>Last Updated:</strong> @balance.LastUpdated.ToShortDateString()</p>
+            </div>
+
+            <div class="qr-code-section">
+                <h2>Your QR Code</h2>
+                <img src="@Model.QRCodeBase64" alt="QR Code for Balance" />
+            </div>
+
+            <div class="rename-section">
+                <h2>Rename Card</h2>
+                <form method="post" asp-page-handler="RenameBalance">
+                    <input type="hidden" name="id" value="@balance.BalanceId" />
+                    <label for="newName">New Card Name:</label>
+                    <input type="text" id="newName" name="NewName" value="@balance.Name" required />
+                    <button type="submit" class="btn btn-primary">Rename</button>
+                </form>
+            </div>
+
+            <div class="add-funds-section">
+                <h2>Add Funds</h2>
+                <form method="post" asp-page-handler="AddFunds">
+                    <input type="hidden" name="id" value="@balance.BalanceId" />
+                    <label for="amount">Amount:</label>
+                    <input type="number" id="amount" name="Amount" step="0.01" required />
+                    <button type="submit" class="btn btn-success">Add Funds</button>
+                </form>
+            </div>
+        }
+        else
+        {
+            <p>No balance selected. Please select a balance from the dropdown menu above.</p>
+        }
+    </div>
+
+
+    <style>
+        .balance-container {
+            margin: 20px auto;
+            max-width: 600px;
+        }
+
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .balance-switcher {
+            display: flex;
+            align-items: center;
+        }
+
+        .balance-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            text-align: center;
+        }
+
+        .qr-code-section img {
+            width: 150px;
+            height: 150px;
+        }
+
+        .rename-section, .add-funds-section {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .btn {
+            margin-top: 10px;
+        }
+    </style>

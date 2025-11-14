@@ -1,0 +1,124 @@
+﻿@page
+@model FunFestival_Web_App.Pages.FestivalDetailModel
+@{
+    ViewData["Title"] = "Festival Detail";
+}
+<h1>@ViewData["Title"]</h1>
+<div class="container mt-5">
+    <!-- Festival Details Section -->
+    <h2 class="text-center">@Model.Festival.Name</h2>
+
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Festival Information</h5>
+                    <p><strong>Start Date:</strong> @Model.Festival.StartDate.ToString("yyyy-MM-dd")</p>
+                    <p><strong>End Date:</strong> @Model.Festival.EndDate.ToString("yyyy-MM-dd")</p>
+                    <p><strong>Festival Area:</strong> @Model.Festival.FestivalSize.ToString("N0") m²</p>
+                    <p><strong>Tickets Left:</strong> @Model.Festival.NumberOfTickets</p>
+                    <p>
+                        <strong>Location:</strong>
+                    @foreach (var l in Model.Locations)
+                    {
+                         @l.LocationAddress
+                    }
+                    </p>
+                    <p><strong>Price:</strong> €@Model.Festival.price</p>
+                    <p><strong>Group Price:</strong> €@Model.Festival.groupPrice</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div id="carouselFestivalPictures" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    @for (int i = 0; i < Model.ImageUrl.Count; i++)
+                    {
+                        <div class="carousel-item @(i == 0 ? "active" : "")">
+                            <img src="@Model.ImageUrl[i]" class="d-block w-100" alt="Festival Image" style="width: 200px; height: auto;" />
+                        </div>
+                    }
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselFestivalPictures" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselFestivalPictures" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stands and Camping Spots Section -->
+    <div class="mt-5">
+        <h3>Stands:</h3>
+        <div class="row">
+            <!-- Display Stands -->
+            @if (Model.Stands != null && Model.Stands.Any())
+            {
+                @foreach (var stand in Model.Stands)
+                {
+                    <div class="col-md-6">
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <h5 class="card-title">@stand.StandName</h5>
+                                <p><strong>Purpose:</strong> @stand.StandCategory</p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <p>No stands available.</p>
+            }
+        </div>
+        <h3>Camping Spots:</h3>
+        <div class="row">
+            <!-- Display Camping Spots -->
+            @if (Model.CampingSpots != null && Model.CampingSpots.Any())
+            {
+                @foreach (var campingSpot in Model.CampingSpots)
+                {
+                    <div class="col-md-6">
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <h5 class="card-title">@campingSpot.CampingSpotName</h5>
+                                <p><strong>Size:</strong> @campingSpot.Size sq. ft.</p>
+                                <p><strong>Rent:</strong> €@campingSpot.Rent</p>
+                                <p><strong>Has Electricity:</strong> @(campingSpot.hasElectricity ? "Yes" : "No")</p>
+                                @if (!campingSpot.Available)
+                                {
+                                    <p><strong>Status:</strong> <span style="color: red;">Rented</span></p>
+                                }
+                                else
+                                {
+                                    <p><strong>Status:</strong> <span style="color: green;">Available</span></p>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <p>No camping spots available.</p>
+            }
+        </div>
+    </div>
+
+</div>
+@if (Model.Festival.StartDate > DateTime.Now)
+{
+    <form method="get" action="/TicketInfo">
+        <input type="hidden" name="FestivalID" value="@Model.Festival.FestivalID" />
+        <div class="text-center mt-5">
+            <button type="submit" class="btn btn-lg btn-primary fw-bold px-5 py-3 shadow">
+                Buy Ticket Now
+            </button>
+        </div>
+    </form>
+}

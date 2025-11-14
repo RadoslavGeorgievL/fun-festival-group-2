@@ -1,0 +1,63 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+<link rel="stylesheet" href="~/css/Index.css">
+<div class="container mt-5">
+    <!-- Welcome Section -->
+    <div class="text-center mb-5">
+        <h1 class="display-4">Welcome to Fun Festival!</h1>
+        <p class="lead">Experience joy, music, and unforgettable moments at our amazing festivals!</p>
+    </div>
+
+    <!-- Upcoming Festivals Section -->
+    <div class="mb-5">
+        <h2 class="text-center">Upcoming Festivals</h2>
+        @if(Model.UpComingFestivals.Count == 0 || Model.UpComingFestivals == null)
+        {
+            <div>
+                <p class="text-center">No upcoming festivals at the moment. Check back later for more updates!</p>
+            </div>
+        }
+        else
+        {
+            <div class="row mt-4">
+                @foreach (var f in Model.UpComingFestivals)
+                {
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100">
+                            <form method="get" action="/FestivalDetail" class="festival-form">
+                                <input type="hidden" name="FestivalID" value="@f.FestivalID" />
+                                <a href="/FestivalDetail?festivalId=@f.FestivalID">
+                                    <p>@f.Name</p>
+                                </a>
+                                <a href="/FestivalDetail?festivalId=@f.FestivalID">
+                                    <p>Begins on: @f.StartDate.ToString("yyyy-MM-dd")</p>
+                                </a>
+                                <button type="submit" class="restaurant-button">
+                                    @{
+                                        var logoBytes = f.pictures[0];
+                                        var pictureBase64 = Convert.ToBase64String(logoBytes);
+                                        var pictureSrc = $"data:image/jpeg;base64,{pictureBase64}";
+                                    }
+                                    <img class="card-img-top" src="@pictureSrc" alt="Restaurant Image">
+                                </button>
+                                <button type="submit" style="display: none;">Go to Ticket</button>
+                            </form>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+
+    <!-- About Us Section -->
+    <div class="text-center mt-5">
+        <h2>About Us</h2>
+        <p class="mt-3">
+            We are the leading festival organizing company in the Netherlands, with a history of hosting over 1,000 successful festivals. As the largest and most acclaimed organizer in the country, we pride ourselves on creating unforgettable experiences for our attendees.
+            Our platform offers a seamless ticket purchasing experience, allowing users to plan their perfect festival day with ease. Join us and be part of the magic!
+        </p>
+    </div>
+</div>
